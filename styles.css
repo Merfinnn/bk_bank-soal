@@ -200,6 +200,14 @@ body { color: var(--ink); }
 .folder-button:hover span { color: white; }
 .empty-state { font-size: 15px; }
 .archive-footnote { font-size: 12px; }
+.contribution-section { padding: 38px max(6.5vw, calc((100vw - 1200px) / 2)); background: var(--soft); }
+.contribution-inner { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.contribution-inner .eyebrow { margin-bottom: 8px; }
+.contribution-inner h2 { margin: 0; color: var(--navy); font: 600 26px/1.35 var(--font-display); }
+.contribution-inner p:not(.eyebrow) { max-width: 700px; margin: 9px 0 0; color: #596b7e; font-size: 14px; line-height: 1.7; }
+.contribution-link { min-width: 235px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; border: 1px solid #cbd6e2; color: var(--navy); background: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+.contribution-link > span { color: var(--navy); }
+.contribution-link small { flex: 0 0 100%; color: #647487; font-size: 12px; font-weight: 400; }
 .help-section { padding: 0 max(6.5vw, calc((100vw - 1200px) / 2)) 70px; background: white; }
 .help-inner { display: block; min-height: 0; padding: 46px 0 36px; border-top: 1px solid var(--line); }
 .help-inner h2 { margin: 0; font-size: 32px; }
@@ -235,7 +243,7 @@ body { color: var(--ink); }
 .footer-copy, .back-top { font-size: 12px; }
 .menu-toggle { border-radius: 3px; }
 .search-box, .nav-cta { border-radius: 3px; }
-.semester-tab:focus-visible, .folder-button:focus-visible, .hero-link:focus-visible, .nav-cta:focus-visible, .main-nav a:focus-visible, .back-top:focus-visible {
+.semester-tab:focus-visible, .folder-button:focus-visible, .hero-link:focus-visible, .nav-cta:focus-visible, .main-nav a:focus-visible, .back-top:focus-visible, .contribution-link:focus-visible {
   outline: 3px solid #aebfd1;
   outline-offset: 3px;
 }
@@ -255,6 +263,11 @@ body { color: var(--ink); }
   .course-type { font-size: 10px; }
   .folder-button { min-width: 107px; font-size: 9px; }
   .help-section { padding-right: 22px; padding-bottom: 48px; padding-left: 22px; }
+  .contribution-section { padding: 30px 22px; }
+  .contribution-inner { align-items: stretch; flex-direction: column; gap: 18px; }
+  .contribution-inner h2 { font-size: 23px; }
+  .contribution-inner p:not(.eyebrow) { font-size: 14px; }
+  .contribution-link { min-width: 0; }
   .help-inner { padding-top: 38px; }
   .help-inner h2 { font-size: 27px; }
   .help-inner p:not(.eyebrow) { font-size: 14px; }

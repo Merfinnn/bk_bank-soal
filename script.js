@@ -101,10 +101,16 @@ document.querySelectorAll(".main-archive-link").forEach((link) => {
 
 function renderCourses() {
   const query = searchInput.value.trim().toLocaleLowerCase("id");
-  const filteredCourses = coursesBySemester[activeSemester]
-    .filter((course) => course.toLocaleLowerCase("id").includes(query));
+  const semestersToSearch = query
+    ? Object.entries(coursesBySemester)
+    : [[activeSemester, coursesBySemester[activeSemester]]];
+  const filteredCourses = semestersToSearch.flatMap(([semester, courses]) =>
+    courses
+      .filter((course) => course.toLocaleLowerCase("id").includes(query))
+      .map((course) => ({ course, semester }))
+  );
 
-  coursePanel.replaceChildren(...filteredCourses.map((course, index) => {
+  coursePanel.replaceChildren(...filteredCourses.map(({ course, semester }, index) => {
     const row = document.createElement("article");
     row.className = "course-row";
 
@@ -122,7 +128,7 @@ function renderCourses() {
     name.textContent = course;
     const type = document.createElement("p");
     type.className = "course-type";
-    type.textContent = `Semester ${activeSemester}`;
+    type.textContent = `Semester ${semester}`;
     details.append(name, type);
     info.append(number, details);
 
