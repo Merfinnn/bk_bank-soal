@@ -1,13 +1,13 @@
 const mainArchiveUrl = "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing";
 const archiveUrlsByCourse = {
   "Bahasa Indonesia": "https://drive.google.com/drive/folders/1KhD-cNFi_ZmJWq8Ga7JNcAjN4H8GvKwN?usp=sharing",
-  "Bahasa Inggris": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Pancasila": "https://drive.google.com/drive/folders/1W_56WCyVGgocGAk9pHZ2ym6LRnWy6J3P?usp=drive_link",
-  "Berpikir Komputasional": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Kalkulus Dasar": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Kewirausahaan": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Logika Informatika": "https://drive.google.com/drive/folders/1jFPqFm-x-KHBS0HWypFK4TKNNzTHayYJ?usp=drive_link",
-  "Algoritma dan Pemrograman": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
+  "Bahasa Inggris": "https://drive.google.com/drive/folders/15-jl5NyST_FNUSGYkGoFtWLWXkkFtXOQ",
+  "Pancasila": "https://drive.google.com/drive/folders/1W_56WCyVGgocGAk9pHZ2ym6LRnWy6J3P",
+  "Berpikir Komputasional": "https://drive.google.com/drive/folders/13X2XRxTWwi3GbXmg7xAHri9sXhnWDUDg",
+  "Kalkulus Dasar": "https://drive.google.com/drive/folders/1jZo6NRdv5sCpG_baKDl0FVIhIxkCcBKi",
+  "Kewirausahaan": "https://drive.google.com/drive/folders/1H_PBDgFgnmoZ8VdehsthdUbAQJ218axJ",
+  "Logika Informatika": "https://drive.google.com/drive/folders/1jFPqFm-x-KHBS0HWypFK4TKNNzTHayYJ",
+  "Algoritma dan Pemrograman": "https://drive.google.com/drive/folders/1ehUoyqyUTPHwfX7IXsKWce2w8kZxbWF2",
   "Agama": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
   "Kewarganegaraan": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
   "Kalkulus Lanjut": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
@@ -48,12 +48,12 @@ const archiveUrlsByCourse = {
   "Pemrosesan Bahasa Alami": "https://drive.google.com/drive/folders/1JBnb6hdy6_JOWeFXMFMz3kvmlQoXgEXN?usp=sharing",
   "Representasi Pengetahuan dan Penalaran": "https://drive.google.com/drive/folders/1uITFeCpvsz8UT8LaplLl8ufeYGNxE-nT?usp=sharing",
   "Rekayasa Data": "https://drive.google.com/drive/folders/1sYk_kHBna9VVdbgEDbOMSwWT6f_oodBk?usp=sharing",
-  "Digital Forensics": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Ethical Hacking": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Software Defined Network (SDN)": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Sistem Multimedia": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Animasi Komputer": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing",
-  "Basis Data Multimedia": "https://drive.google.com/drive/folders/1OzJDQa1wDu1bK8OlaoqdmnY17GO0Qzqu?usp=sharing"
+  "Digital Forensics": "https://drive.google.com/drive/folders/1UVMoq_nJYidKGEXqw76K1I1YtYIoGlfL?usp=sharing",
+  "Ethical Hacking": "https://drive.google.com/drive/folders/19oPgnTY3GQBSdnP0pNkl1eb8msPiAEyA?usp=sharing",
+  "Software Defined Network (SDN)": "https://drive.google.com/drive/folders/1uhxmubvZQyi2VY8gQm4qwPqrSCvHHWH3?usp=sharing",
+  "Sistem Multimedia": "https://drive.google.com/drive/folders/1FgJ3x1zOGk5I-T_7_AeQhmGCNiBMyS7F?usp=sharing",
+  "Animasi Komputer": "https://drive.google.com/drive/folders/1kE3LhwAGsqQS7Mv0aNvwYIWuOKbdaXD3?usp=sharing",
+  "Basis Data Multimedia": "https://drive.google.com/drive/folders/13RT7HqPyHMnZbH4_Xd6O-pkldPX7-K4e?usp=sharing"
 };
 
 const coursesBySemester = {
