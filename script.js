@@ -113,10 +113,11 @@ function renderCourses() {
   coursePanel.replaceChildren(...filteredCourses.map(({ course, semester }, index) => {
     const row = document.createElement("article");
     row.className = "course-row";
+    row.style.animationDelay = `${Math.min(index * 0.04, 0.35)}s`;
 
     const info = document.createElement("div");
     info.className = "course-info";
-
+    
     const number = document.createElement("span");
     number.className = "course-number";
     number.setAttribute("aria-hidden", "true");
@@ -197,3 +198,26 @@ mainNav.addEventListener("click", (event) => {
 });
 
 renderCourses();
+// === ANIMASI SCROLL REVEAL ===
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .semester-tabs, .contribution-inner, .help-inner, .principle-card, .team-section, .academic-panel"
+);
+
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target); // Animasi hanya berjalan sekali agar ringan
+      }
+    });
+  },
+  {
+    threshold: 0.12, // Muncul saat 12% bagian elemen terlihat di layar
+    rootMargin: "0px 0px -30px 0px"
+  }
+);
+
+revealTargets.forEach((el) => revealObserver.observe(el));
