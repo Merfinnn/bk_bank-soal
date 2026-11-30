@@ -197,7 +197,6 @@ mainNav.addEventListener("click", (event) => {
   }
 });
 
-// === ANIMASI SCROLL REVEAL ===
 const revealTargets = document.querySelectorAll(
   ".section-heading, .semester-tabs, .contribution-inner, .help-inner, .principle-card, .team-section, .academic-panel"
 );
@@ -221,7 +220,6 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// === 1. HERO INTERACTIVE SPOTLIGHT ===
 const heroSection = document.querySelector(".hero");
 if (heroSection) {
   heroSection.addEventListener("mousemove", (e) => {
@@ -231,7 +229,6 @@ if (heroSection) {
   });
 }
 
-// === 2. TOMBOL CLEAR & HIGHLIGHT PENCARIAN ===
 const searchBox = document.querySelector(".search-box");
 const kbdBadge = searchBox.querySelector("kbd");
 const clearBtn = document.createElement("button");
@@ -264,7 +261,6 @@ renderCourses = function () {
   }
 };
 
-// === 3. SCROLL PROGRESS BAR & FLOATING BACK-TO-TOP ===
 const progressBar = document.createElement("div");
 progressBar.className = "scroll-progress";
 document.body.prepend(progressBar);
@@ -289,5 +285,4 @@ window.addEventListener("scroll", () => {
   floatingTopBtn.classList.toggle("is-shown", scrollTop > 420);
 }, { passive: true });
 
-// Panggil renderCourses di paling akhir agar highlight & tombol clear langsung aktif
 renderCourses();
