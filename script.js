@@ -230,29 +230,6 @@ if (heroSection) {
   });
 }
 
-const tabList = document.querySelector(".semester-tabs");
-const tabIndicator = document.createElement("span");
-tabIndicator.className = "tab-indicator";
-tabIndicator.setAttribute("aria-hidden", "true");
-tabList.prepend(tabIndicator);
-
-function moveTabIndicator(activeTab) {
-  if (!activeTab) return;
-  tabIndicator.style.width = `${activeTab.offsetWidth}px`;
-  tabIndicator.style.height = `${activeTab.offsetHeight}px`;
-  tabIndicator.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
-}
-
-requestAnimationFrame(() => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
-window.addEventListener("resize", () => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
-
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => moveTabIndicator(tab));
-  tab.addEventListener("keydown", () => {
-    requestAnimationFrame(() => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
-  });
-});
-
 const searchBox = document.querySelector(".search-box");
 const kbdBadge = searchBox.querySelector("kbd");
 const clearBtn = document.createElement("button");
