@@ -281,3 +281,90 @@ body { color: var(--ink); }
   .academic-details { grid-template-columns: 1fr; }
   .academic-details > div { grid-template-columns: minmax(115px, .65fr) 1fr; gap: 9px; }
 }
+/* === ANIMASI SEDERHANA & HALUS === */
+
+/* 1. Animasi Masuk pada Bagian Hero (Saat Halaman Pertama Dibuka) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .eyebrow {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.hero h1 {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.hero-description {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.hero-link {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.hero-bottom {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+/* 2. Animasi Scroll Reveal (Muncul saat di-scroll) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Efek berurutan (stagger) khusus untuk 4 kartu pilar */
+.principle-card.reveal:nth-child(2) { transition-delay: 0.1s; }
+.principle-card.reveal:nth-child(3) { transition-delay: 0.2s; }
+.principle-card.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* 3. Micro-interactions (Hover halus pada kartu & baris) */
+.course-row {
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+.course-row:hover {
+  background-color: var(--soft);
+  padding-left: 24px;
+}
+
+.folder-button span,
+.hero-link span,
+.contribution-link > span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.folder-button:hover span,
+.hero-link:hover span,
+.contribution-link:hover > span {
+  transform: translate(3px, -3px);
+}
+
+.principle-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+}
+.principle-card:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--navy);
+  box-shadow: 0 12px 24px rgba(23, 54, 93, 0.08);
+}
+
+.contribution-link {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.contribution-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 8px 18px rgba(23, 54, 93, 0.08);
+}
