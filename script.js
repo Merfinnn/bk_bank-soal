@@ -11,7 +11,7 @@ const archiveUrlsByCourse = {
   "Agama": "https://drive.google.com/drive/folders/1vj2YiwfAPeAMmN4FjQG6qag5hC6Hr6ZF?usp=drive_link",
   "Kewarganegaraan": "https://drive.google.com/drive/folders/1dLJ8QaMZJfBi0n73tqTEKMVmn8UgRMmO?usp=drive_link",
   "Kalkulus Lanjut": "https://drive.google.com/drive/folders/1VN9oR2fiGfREJqMssxJwu7ncPoZ9eDEK?usp=drive_link",
-  "Sistem Digital": "https://drive.google.com/drive/folders/1V-yfQctdw81YdVW5Fp0FlhAb8uQ_S8TM?usp=drive_link  ",
+  "Sistem Digital": "https://drive.google.com/drive/folders/1V-yfQctdw81YdVW5Fp0FlhAb8uQ_S8TM?usp=drive_link",
   "Matematika Diskrit": "https://drive.google.com/drive/folders/15_hoPHE6It-RMWR_4H-WTFIog12PL2J7?usp=drive_link",
   "Basis Data": "https://drive.google.com/drive/folders/1toX8BjFZGW3zqjNSV1iu-vB_qJ_rRImI?usp=drive_link",
   "Struktur Data": "https://drive.google.com/drive/folders/1BLzQkhlMtk0-Ce7XFMlFxDZPYzNvqe_V?usp=drive_link",
@@ -117,7 +117,7 @@ function renderCourses() {
 
     const info = document.createElement("div");
     info.className = "course-info";
-    
+
     const number = document.createElement("span");
     number.className = "course-number";
     number.setAttribute("aria-hidden", "true");
@@ -172,7 +172,7 @@ tabs.forEach((tab, index) => {
   });
 });
 
-searchInput.addEventListener("input", renderCourses);
+searchInput.addEventListener("input", () => renderCourses());
 document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
@@ -197,7 +197,7 @@ mainNav.addEventListener("click", (event) => {
   }
 });
 
-renderCourses();
+// === ANIMASI SCROLL REVEAL ===
 const revealTargets = document.querySelectorAll(
   ".section-heading, .semester-tabs, .contribution-inner, .help-inner, .principle-card, .team-section, .academic-panel"
 );
@@ -209,18 +209,19 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target); 
+        observer.unobserve(entry.target);
       }
     });
   },
   {
-    threshold: 0.12, 
+    threshold: 0.12,
     rootMargin: "0px 0px -30px 0px"
   }
 );
 
 revealTargets.forEach((el) => revealObserver.observe(el));
-=
+
+// === 1. HERO INTERACTIVE SPOTLIGHT ===
 const heroSection = document.querySelector(".hero");
 if (heroSection) {
   heroSection.addEventListener("mousemove", (e) => {
@@ -230,6 +231,7 @@ if (heroSection) {
   });
 }
 
+// === 2. TOMBOL CLEAR & HIGHLIGHT PENCARIAN ===
 const searchBox = document.querySelector(".search-box");
 const kbdBadge = searchBox.querySelector("kbd");
 const clearBtn = document.createElement("button");
@@ -262,6 +264,7 @@ renderCourses = function () {
   }
 };
 
+// === 3. SCROLL PROGRESS BAR & FLOATING BACK-TO-TOP ===
 const progressBar = document.createElement("div");
 progressBar.className = "scroll-progress";
 document.body.prepend(progressBar);
@@ -285,3 +288,6 @@ window.addEventListener("scroll", () => {
 
   floatingTopBtn.classList.toggle("is-shown", scrollTop > 420);
 }, { passive: true });
+
+// Panggil renderCourses di paling akhir agar highlight & tombol clear langsung aktif
+renderCourses();
