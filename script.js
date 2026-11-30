@@ -198,7 +198,6 @@ mainNav.addEventListener("click", (event) => {
 });
 
 renderCourses();
-// === ANIMASI SCROLL REVEAL ===
 const revealTargets = document.querySelectorAll(
   ".section-heading, .semester-tabs, .contribution-inner, .help-inner, .principle-card, .team-section, .academic-panel"
 );
@@ -210,14 +209,102 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target); // Animasi hanya berjalan sekali agar ringan
+        observer.unobserve(entry.target); 
       }
     });
   },
   {
-    threshold: 0.12, // Muncul saat 12% bagian elemen terlihat di layar
+    threshold: 0.12, 
     rootMargin: "0px 0px -30px 0px"
   }
 );
 
 revealTargets.forEach((el) => revealObserver.observe(el));
+=
+const heroSection = document.querySelector(".hero");
+if (heroSection) {
+  heroSection.addEventListener("mousemove", (e) => {
+    const rect = heroSection.getBoundingClientRect();
+    heroSection.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    heroSection.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  });
+}
+
+const tabList = document.querySelector(".semester-tabs");
+const tabIndicator = document.createElement("span");
+tabIndicator.className = "tab-indicator";
+tabIndicator.setAttribute("aria-hidden", "true");
+tabList.prepend(tabIndicator);
+
+function moveTabIndicator(activeTab) {
+  if (!activeTab) return;
+  tabIndicator.style.width = `${activeTab.offsetWidth}px`;
+  tabIndicator.style.height = `${activeTab.offsetHeight}px`;
+  tabIndicator.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
+}
+
+requestAnimationFrame(() => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
+window.addEventListener("resize", () => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => moveTabIndicator(tab));
+  tab.addEventListener("keydown", () => {
+    requestAnimationFrame(() => moveTabIndicator(document.querySelector(".semester-tab.is-active")));
+  });
+});
+
+const searchBox = document.querySelector(".search-box");
+const kbdBadge = searchBox.querySelector("kbd");
+const clearBtn = document.createElement("button");
+clearBtn.type = "button";
+clearBtn.className = "search-clear";
+clearBtn.setAttribute("aria-label", "Hapus pencarian");
+clearBtn.textContent = "×";
+clearBtn.hidden = true;
+searchBox.insertBefore(clearBtn, kbdBadge);
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  searchInput.focus();
+  renderCourses();
+});
+
+const originalRenderCourses = renderCourses;
+renderCourses = function () {
+  originalRenderCourses();
+  const query = searchInput.value.trim();
+  clearBtn.hidden = query.length === 0;
+  if (kbdBadge) kbdBadge.hidden = query.length > 0;
+
+  if (query) {
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`(${escaped})`, "gi");
+    document.querySelectorAll(".course-name").forEach((el) => {
+      el.innerHTML = el.textContent.replace(regex, '<mark class="search-highlight">$1</mark>');
+    });
+  }
+};
+
+const progressBar = document.createElement("div");
+progressBar.className = "scroll-progress";
+document.body.prepend(progressBar);
+
+const floatingTopBtn = document.createElement("button");
+floatingTopBtn.type = "button";
+floatingTopBtn.className = "floating-top";
+floatingTopBtn.setAttribute("aria-label", "Kembali ke atas");
+floatingTopBtn.textContent = "↑";
+document.body.append(floatingTopBtn);
+
+floatingTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
+
+  floatingTopBtn.classList.toggle("is-shown", scrollTop > 420);
+}, { passive: true });
