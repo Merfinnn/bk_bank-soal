@@ -282,9 +282,6 @@ body { color: var(--ink); }
   .academic-details > div { grid-template-columns: minmax(115px, .65fr) 1fr; gap: 9px; }
 }
 
-/* === ANIMASI & INTERAKTIF KHUSUS === */
-
-/* 1. Scroll Progress Bar di Paling Atas */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -296,7 +293,6 @@ body { color: var(--ink); }
   transition: width 0.08s linear;
 }
 
-/* 2. Animasi Masuk pada Bagian Hero */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -314,7 +310,6 @@ body { color: var(--ink); }
 .hero-link { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
 .hero-bottom { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
 
-/* 3. Efek Spotlight & Grid pada Hero */
 .hero {
   position: relative;
   overflow: hidden;
@@ -350,7 +345,6 @@ body { color: var(--ink); }
   z-index: 2;
 }
 
-/* 4. Animasi Scroll Reveal (Muncul saat di-scroll) */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -367,7 +361,6 @@ body { color: var(--ink); }
 .principle-card.reveal:nth-child(3) { transition-delay: 0.2s; }
 .principle-card.reveal:nth-child(4) { transition-delay: 0.3s; }
 
-/* 5. Animasi Tab Semester yang Stabil */
 .semester-tab {
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -387,7 +380,6 @@ body { color: var(--ink); }
   color: var(--gold);
 }
 
-/* 6. Micro-interactions (Hover halus pada kartu & baris) */
 .course-row {
   transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
@@ -427,7 +419,6 @@ body { color: var(--ink); }
   box-shadow: 0 8px 18px rgba(23, 54, 93, 0.08);
 }
 
-/* 7. Highlight Hasil Pencarian & Tombol Clear */
 .search-highlight {
   background: rgba(196, 161, 91, 0.32);
   color: var(--navy);
@@ -459,7 +450,6 @@ body { color: var(--ink); }
   display: none;
 }
 
-/* 8. Floating Back to Top */
 .floating-top {
   position: fixed;
   bottom: 24px;
